@@ -66,7 +66,7 @@ fun PerfilScreen(navController: NavController) {
                     painter = painterResource(id = R.drawable.profile),
                     contentDescription = "Foto de perfil",
                     modifier = Modifier
-                        .size(100.dp)
+                        .size(80.dp)
                         .padding(8.dp)
                 )
                 Spacer(modifier = Modifier.height(8.dp))
@@ -96,7 +96,7 @@ fun PerfilScreen(navController: NavController) {
                     style = MaterialTheme.typography.bodySmall,
                     color = Neutral50
                 )
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(8.dp))
                 // --- Secciones ---
                 PerfilSection(
                     title = "Pedidos",
@@ -134,7 +134,7 @@ fun PerfilScreen(navController: NavController) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(92.dp),
+                        .height(56.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     PrimaryButton(
@@ -159,7 +159,7 @@ fun PerfilSection(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp)
+            .padding(vertical = 4.dp)
     ) {
         Text(
             text = title,

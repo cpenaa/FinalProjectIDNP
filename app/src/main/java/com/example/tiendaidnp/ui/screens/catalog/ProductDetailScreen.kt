@@ -65,7 +65,8 @@ fun ProductDetailScreen(
                     painter = rememberAsyncImagePainter(p.imageUri),
                     contentDescription = p.name,
                     modifier = Modifier
-                        .fillMaxWidth()
+                        // La imagen cede espacio para que el botón quede siempre visible
+                        .weight(1f, fill = false)
                         .aspectRatio(1f),
                     contentScale = ContentScale.Crop
                 )

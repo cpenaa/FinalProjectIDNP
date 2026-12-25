@@ -64,14 +64,14 @@ fun EditProfileScreen(
             // Imagen de perfil
             Box(
                 modifier = Modifier
-                    .size(120.dp)
+                    .size(96.dp)
                     .padding(top = 16.dp),
                 contentAlignment = Alignment.BottomEnd
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.profile),
                     contentDescription = "Foto de perfil",
-                    modifier = Modifier.size(120.dp)
+                    modifier = Modifier.size(96.dp)
                 )
                 IconButton(onClick = { /* cambiar imagen */ }) {
                     Box(
@@ -95,23 +95,24 @@ fun EditProfileScreen(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 // Campos editables
-                CompactBasicTextField(
-                    value = userProfile.name,
-                    onValueChange = { userProfile = userProfile.copy(name = it) },
-                    label = "Nombres",
-                    placeholder = "Ingresa tu nombre(s)",
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
-                )
-
-                CompactBasicTextField(
-                    value = userProfile.lastname,
-                    onValueChange = { userProfile = userProfile.copy(lastname = it) },
-                    label = "Apellidos",
-                    placeholder = "Ingresa tu apellido(s)",
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
-                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    CompactBasicTextField(
+                        value = userProfile.name,
+                        onValueChange = { userProfile = userProfile.copy(name = it) },
+                        label = "Nombres",
+                        placeholder = "Ingresa tu nombre(s)",
+                        modifier = Modifier.weight(1f),
+                        singleLine = true
+                    )
+                    CompactBasicTextField(
+                        value = userProfile.lastname,
+                        onValueChange = { userProfile = userProfile.copy(lastname = it) },
+                        label = "Apellidos",
+                        placeholder = "Ingresa tu apellido(s)",
+                        modifier = Modifier.weight(1f),
+                        singleLine = true
+                    )
+                }
 
                 CompactBasicTextField(
                     value = userProfile.email,

@@ -5,7 +5,9 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -95,10 +97,14 @@ fun AdminEditProductScreen(navController: NavController, productId: Long) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             TextField(value = name, onValueChange = { name = it }, label = { Text("Nombre") }, modifier = Modifier.fillMaxWidth())
-            TextField(value = color, onValueChange = { color = it }, label = { Text("Color") }, modifier = Modifier.fillMaxWidth())
-            TextField(value = quantity, onValueChange = { quantity = it }, label = { Text("Cantidad") }, modifier = Modifier.fillMaxWidth())
-            TextField(value = price, onValueChange = { price = it }, label = { Text("Precio") }, modifier = Modifier.fillMaxWidth())
-            TextField(value = size, onValueChange = { size = it }, label = { Text("Talla") }, modifier = Modifier.fillMaxWidth())
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextField(value = color, onValueChange = { color = it }, label = { Text("Color") }, singleLine = true, modifier = Modifier.weight(1f))
+                TextField(value = size, onValueChange = { size = it }, label = { Text("Talla") }, singleLine = true, modifier = Modifier.weight(1f))
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextField(value = quantity, onValueChange = { quantity = it }, label = { Text("Cantidad") }, singleLine = true, modifier = Modifier.weight(1f))
+                TextField(value = price, onValueChange = { price = it }, label = { Text("Precio") }, singleLine = true, modifier = Modifier.weight(1f))
+            }
 
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -137,6 +143,8 @@ fun AdminEditProductScreen(navController: NavController, productId: Long) {
                     painter = rememberAsyncImagePainter(it),
                     contentDescription = "Imagen seleccionada",
                     modifier = Modifier
+                        // La imagen cede espacio para que los botones queden siempre visibles
+                        .weight(1f, fill = false)
                         .size(150.dp)
                         .padding(bottom = 16.dp),
                     contentScale = ContentScale.Crop

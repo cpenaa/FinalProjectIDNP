@@ -70,12 +70,10 @@ fun PantallaPrincipal(navController: NavController) {
         ) {
             PrimaryButton(
                 text = "Usuario",
-                icon = true,
                 onClick = { navController.navigate(Routes.PRODUCTS) }
             )
             PrimaryButton(
                 text = "Administrador",
-                icon = true,
                 onClick = { navController.navigate(Routes.ADMIN_HUB) }
             )
         }
