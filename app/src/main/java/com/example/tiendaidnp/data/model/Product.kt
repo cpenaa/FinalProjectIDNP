@@ -7,6 +7,7 @@ data class Product(
     val name: String,
     val category: String,
     val brand: String,
+    val color: String,
 
     // Información de precios
     val price: Double,

@@ -69,7 +69,7 @@ fun AdminEditProductScreen(navController: NavController, productId: Long) {
     LaunchedEffect(product) {
         product?.let {
             name = it.name
-            color = ""
+            color = it.color
             quantity = it.stock.toString()
             price = it.price.toString()
             size = it.availableSizes.firstOrNull() ?: ""
@@ -81,7 +81,8 @@ fun AdminEditProductScreen(navController: NavController, productId: Long) {
     val imagePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
-        imageUri = uri
+        // Si se cancela el selector, uri es null: se conserva la imagen actual
+        if (uri != null) imageUri = uri
     }
 
     Scaffold(
@@ -153,7 +154,7 @@ fun AdminEditProductScreen(navController: NavController, productId: Long) {
                     productId = productId,
                     name = name,
                     color = color,
-                    imageUri = imageUri.toString(),
+                    imageUri = imageUri?.toString() ?: "",
                     quantity = quantity,
                     price = price,
                     size = size,
