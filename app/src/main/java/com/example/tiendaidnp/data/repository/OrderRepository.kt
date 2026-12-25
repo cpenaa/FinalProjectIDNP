@@ -25,6 +25,7 @@ class OrderRepository(private val orderDao: OrderDao, private val productDao: Pr
             val orderItem = OrderItem(
                 orderId = orderId,
                 productId = cartItem.productId,
+                productName = cartItem.name,
                 quantity = cartItem.quantity,
                 price = cartItem.price
             )
@@ -38,7 +39,8 @@ class OrderRepository(private val orderDao: OrderDao, private val productDao: Pr
         if (status == OrderStatus.ACEPTADO) {
             val orderItems = orderDao.getOrderItems(orderId)
             orderItems.forEach { 
-                productDao.updateStock(it.productId, it.quantity)
+                // Un producto eliminado ya no tiene stock que descontar
+                it.productId?.let { id -> productDao.updateStock(id, it.quantity) }
             }
         }
     }

@@ -14,7 +14,7 @@ import com.example.tiendaidnp.data.db.entities.OrderItem
 import com.example.tiendaidnp.data.db.entities.ProductDB
 import com.example.tiendaidnp.data.db.dao.ProductDao
 
-@Database(entities = [ProductDB::class, Cart::class, CartItem::class, Order::class, OrderItem::class], version = 5)
+@Database(entities = [ProductDB::class, Cart::class, CartItem::class, Order::class, OrderItem::class], version = 6)
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun productDao(): ProductDao
@@ -32,6 +32,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "app_database"
                 )
+                .addMigrations(MIGRATION_5_6)
                 .fallbackToDestructiveMigration()
                 .build()
                 INSTANCE = instance
