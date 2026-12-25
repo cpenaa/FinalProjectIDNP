@@ -6,8 +6,6 @@ import android.content.Context
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import com.example.tiendaidnp.R
-// ... imports existentes ...
-import android.app.Notification
 
 class NotificationHelper(private val context: Context) {
 
@@ -42,21 +40,5 @@ class NotificationHelper(private val context: Context) {
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
 
         notificationManager.notify(1, builder.build())
-    }
-
-    fun getTimerNotification(): Notification {
-
-        return NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentTitle("Temporizador Activo")
-            .setContentText("Tiempo transcurrido:")
-
-            .setUsesChronometer(true) // Contador nativo de Android
-            .setWhen(System.currentTimeMillis()) // Inicializa el conteo
-
-            .setOngoing(true) // Hace que la notificación sea persistente
-            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
-            .setPriority(NotificationCompat.PRIORITY_MAX)
-            .build()
     }
 }
